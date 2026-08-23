@@ -93,35 +93,35 @@ const process = [
     numeral: 'I',
     title: 'Discovery',
     tags: ['Research', 'Strategy', 'Insights', 'Alignment', 'Planning'],
-    img: asset('/assets/images/discovery-Bk_QTs9n.jpg'),
+    img: asset('/assets/images/process-discovery.jpg'),
     desc: 'Every great project begins with clarity. We dive deep into your brand, market, and audience to uncover the insights that shape a winning strategy.',
   },
   {
     numeral: 'II',
     title: 'Creative Direction',
     tags: ['Concept', 'Vision', 'Storytelling', 'Strategy'],
-    img: asset('/assets/images/process-dev-Cupn64M9.jpg'),
+    img: asset('/assets/images/process-creative-direction.jpg'),
     desc: 'This is where the vision comes alive. We define the creative narrative, establishing tone, style, and direction for everything that follows.',
   },
   {
     numeral: 'III',
     title: 'Design Execution',
     tags: ['Branding', 'UI/UX', 'Visual Identity', 'Prototyping', 'Production'],
-    img: asset('/assets/images/branding-CHpeN_2S.png'),
+    img: asset('/assets/images/process-design-execution.jpg'),
     desc: 'Our design process is both aesthetic and strategic. We craft bold, memorable visuals and seamless user experiences at every touchpoint.',
   },
   {
     numeral: 'IV',
     title: 'Development',
     tags: ['Web', 'Motion', 'Interaction', 'Performance'],
-    img: asset('/assets/images/process-dev-Cupn64M9.jpg'),
+    img: asset('/assets/images/process-development-new.jpg'),
     desc: 'Designs become reality through precision development. From advanced animations to high-performance builds, we bring every detail to life.',
   },
   {
     numeral: 'V',
     title: 'Delivery',
     tags: ['Delivery', 'Optimization', 'Support', 'Growth'],
-    img: asset('/assets/images/discovery-Bk_QTs9n.jpg'),
+    img: asset('/assets/images/process-delivery.jpg'),
     desc: "A launch isn't the end—it's the beginning of momentum. We manage the rollout with care, optimize for performance, and support you as you grow.",
   },
 ]
@@ -225,22 +225,14 @@ export default function Home() {
                 <p>{services[0].desc}</p>
               </div>
             </Link>
-            <Link
-              to="/services"
-              className="service-card service-video"
-              style={{ '--service-img': `url(${services[1].img})` }}
-            >
+            <Link to="/services" className="service-card service-video">
               <span className="service-arrow">↗</span>
               <div className="card-content card-content--center">
                 <h3>{services[1].title}</h3>
                 <p>{services[1].desc}</p>
               </div>
             </Link>
-            <Link
-              to="/services"
-              className="service-card service-branding"
-              style={{ '--service-img': `url(${services[2].img})` }}
-            >
+            <Link to="/services" className="service-card service-branding">
               <span className="service-arrow">↗</span>
               <div className="card-content">
                 <h3>{services[2].title}</h3>
@@ -248,11 +240,7 @@ export default function Home() {
               </div>
             </Link>
             <div className="right-bottom">
-              <Link
-                to="/services"
-                className="service-card service-marketing"
-                style={{ '--service-img': `url(${services[3].img})` }}
-              >
+              <Link to="/services" className="service-card service-marketing">
                 <span className="service-arrow">↗</span>
                 <div className="card-content card-content--marketing">
                   <h3>{services[3].title}</h3>

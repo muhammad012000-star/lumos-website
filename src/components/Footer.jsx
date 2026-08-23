@@ -20,8 +20,6 @@ export default function Footer() {
         </div>
         <div className="footer-col">
           <span className="footer-heading">Services</span>
-          <Link to="/services/launch-kits">Launch Kits</Link>
-          <Link to="/services/monthly-retainers">Growth Plans</Link>
           <Link to="/services">FAQ</Link>
         </div>
         <div className="footer-col">

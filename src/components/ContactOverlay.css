@@ -168,6 +168,11 @@
   color: var(--ash);
 }
 
+.contact-overlay-right select option {
+  background-color: var(--noir);
+  color: var(--snow);
+}
+
 .contact-overlay-right input::placeholder,
 .contact-overlay-right textarea::placeholder {
   color: var(--ash);
