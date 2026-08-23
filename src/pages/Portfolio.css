@@ -24,28 +24,59 @@
   margin-bottom: 40px;
 }
 
-.portfolio-filters {
+.portfolio-controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
   margin-top: 48px;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 
-.portfolio-filters .pill {
-  background: none;
+.portfolio-filter {
+  position: relative;
 }
 
-.portfolio-filters .pill.active {
+.filter-toggle,
+.filter-toggle:hover {
+  background: var(--noir);
+  color: var(--snow);
+  border-color: var(--dust);
+  position: relative;
+  z-index: 2;
+}
+
+.portfolio-filter-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 3;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   background: var(--snow);
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+}
+
+.portfolio-filter-dropdown button {
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 10px;
   color: var(--void);
-  border-color: var(--snow);
+  font-size: 15px;
+  transition: background 0.2s ease;
+}
+
+.portfolio-filter-dropdown button:hover,
+.portfolio-filter-dropdown button.active {
+  background: rgba(13, 13, 13, 0.08);
 }
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
   width: 100vw;
   max-width: 100vw;
   margin-left: calc(50% - 50vw);
@@ -54,11 +85,24 @@
 }
 
 .portfolio-card-img-wrap {
-  aspect-ratio: 4 / 5;
-  border-radius: 12px;
-  border: 1px solid var(--dust);
-  margin-bottom: 14px;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  margin-bottom: 20px;
   overflow: hidden;
+}
+
+.portfolio-card-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 13, 13, 0.45);
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.portfolio-card:hover .portfolio-card-img-wrap::after {
+  opacity: 0;
 }
 
 .portfolio-card-img {
@@ -75,15 +119,23 @@
 
 .portfolio-card-meta {
   display: flex;
-  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
   color: var(--ash);
-  font-size: 14px;
 }
 
-.portfolio-card-meta h3 {
-  font-weight: 400;
+.portfolio-card-name {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--snow);
-  font-size: 18px;
+  font-size: clamp(18px, 1.4vw, 26px);
+}
+
+.portfolio-card-type {
+  text-transform: uppercase;
+  font-size: clamp(12px, 0.7vw, 14px);
+  color: var(--ash);
 }
 
 @media (max-width: 900px) {
@@ -98,10 +150,9 @@
   .portfolio-page h1 {
     font-size: clamp(40px, 14vw, 64px);
   }
-  .portfolio-filters {
-    gap: 8px;
+  .portfolio-controls {
     margin-top: 32px;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
   .portfolio-grid {
     grid-template-columns: 1fr;

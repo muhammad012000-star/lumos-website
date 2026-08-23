@@ -32,7 +32,7 @@ export default function Footer() {
           <span className="footer-heading">Legal</span>
           <Link to="/legal">Legal</Link>
         </div>
-        <a href="mailto:hello@lumosstudios.ca" className="footer-email">hello@lumosstudios.ca</a>
+        <a href="mailto:hello@lumosstudios.co.uk" className="footer-email">hello@lumosstudios.co.uk</a>
       </div>
 
       <div className="footer-bottom">

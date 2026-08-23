@@ -324,9 +324,9 @@ export default function Home() {
             <p className="contact-lede">Partnering with brands, founders and startups to build impactful identities that drive growth and deliver results.</p>
             <span className="eyebrow">Let's talk</span>
             <h2>Contact us.</h2>
-            <a href="mailto:hello@lumosstudios.ca">hello@lumosstudios.co.uk</a>
+            <a href="mailto:hello@lumosstudios.co.uk">hello@lumosstudios.co.uk</a>
             <span className="eyebrow" style={{ marginTop: 40 }}>Join our team.</span>
-            <a href="mailto:hello@lumosstudios.ca">hello@lumosstudios.co.uk</a>
+            <a href="mailto:hello@lumosstudios.co.uk">hello@lumosstudios.co.uk</a>
             <div className="contact-cols">
               <div>
                 <span className="eyebrow">Birmingham, United Kingdom</span>

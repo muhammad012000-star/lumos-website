@@ -6,9 +6,6 @@ import './Portfolio.css'
 const categories = ['All', 'Web Development', 'Branding', 'Photography', 'Video', 'Motion', 'Audio', 'Marketing']
 
 const projects = [
-  { name: 'Nine Pilates', type: 'Launch Kit', img: asset('/assets/images/launchKit-elite-B08ij3UA.png'), href: '/portfolio/nine-pilates-launchkit' },
-  { name: 'Nine Pilates', type: 'Branding', img: asset('/assets/images/ninePilates-CMncnx6x.jpg'), href: '/portfolio/nine-pilates' },
-  { name: 'BeugLab', type: 'Web Development', img: asset('/assets/images/webdev-BJFsUdj3.png'), href: '/portfolio/beuglab' },
   { name: 'Uncle Phils', type: 'Branding', img: asset('/assets/portfolio/lumos-projects/uncle-phils.jpg'), href: '/portfolio/uncle-phils' },
   { name: 'Heavenly Desserts', type: 'Photography', img: asset('/assets/portfolio/lumos-projects/heavenly-desserts-food.jpg'), href: '/portfolio/heavenly-desserts' },
   { name: 'Abdul Islam', type: 'Marketing', img: asset('/assets/portfolio/lumos-projects/abdul-islam-1.jpg'), href: '/portfolio/abdul-islam' },
@@ -21,6 +18,7 @@ const projects = [
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('All')
+  const [filterOpen, setFilterOpen] = useState(false)
   const visible = filter === 'All' ? projects : projects.filter((p) => p.type === filter)
 
   return (
@@ -31,16 +29,32 @@ export default function Portfolio() {
           <p>A curated selection of work, crafted to elevate brands and drive measurable results. Each project reflects our commitment to design excellence, strategic thinking, and unforgettable execution.</p>
         </div>
 
-        <div className="portfolio-filters">
-          {categories.map((c) => (
+        <div className="portfolio-controls">
+          <div className="portfolio-filter">
             <button
-              key={c}
-              className={`pill ${filter === c ? 'active' : ''}`}
-              onClick={() => setFilter(c)}
+              type="button"
+              className="pill filter-toggle"
+              onClick={() => setFilterOpen((o) => !o)}
             >
-              {c}
+              Filter {filterOpen ? '−' : '+'}
             </button>
-          ))}
+            {filterOpen && (
+              <div className="portfolio-filter-dropdown">
+                {categories.map((c) => (
+                  <button
+                    key={c}
+                    className={filter === c ? 'active' : ''}
+                    onClick={() => {
+                      setFilter(c)
+                      setFilterOpen(false)
+                    }}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="portfolio-grid">
@@ -50,8 +64,8 @@ export default function Portfolio() {
                 <div className="portfolio-card-img" style={{ backgroundImage: `url(${p.img})` }} />
               </div>
               <div className="portfolio-card-meta">
-                <h3>{p.name}</h3>
-                <span>{p.type}</span>
+                <span className="portfolio-card-name">{p.name}</span>
+                <span className="portfolio-card-type">// {p.type}</span>
               </div>
             </Link>
           ))}
